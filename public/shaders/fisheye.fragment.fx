@@ -11,6 +11,10 @@ uniform sampler2D image;
 out vec4 FragColor;
 
 void main() {
-    // Color
-    FragColor = texture(image, model_uv);
+    vec2 coord = model_uv * 2.0 - 1.0;
+    float theta = atan(coord.y, coord.x);
+    float radius = pow(length(coord), 1.5);
+    vec2 fisheye = vec2(radius * cos(theta), radius * sin(theta));
+    vec2 final_uv = (fisheye + 1.0) * 0.5;
+    FragColor = texture(image, final_uv);
 }
